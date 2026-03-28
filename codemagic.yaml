@@ -1,0 +1,25 @@
+workflows:
+  android-apk:
+    name: Android Debug APK
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build debug APK
+        script: |
+          flutter build apk \
+            --debug \
+            --no-tree-shake-icons \
+            --android-skip-build-dependency-validation
+    artifacts:
+      - build/app/outputs/flutter-apk/app-debug.apk
+    publishing:
+      email:
+        recipients:
+          - loganathanksgk@gmail.com
+        notify:
+          success: true
+          failure: true
